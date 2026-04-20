@@ -7,9 +7,10 @@ textarea,
 select,
 code,
 pre {
-    --bg-color: #f9fafb;
+    --bg-color: #ffffff;
+    --homePageBg-color: #000000;
     --theme-color: #808080;
-    --text-color: #323232;
+    --text-color: #000000;
     --button-color: #ffffff;
     --test-color-1: #3acd00;
     --test-color-2: #cd8500;
@@ -34,127 +35,11 @@ body {
     background: var(--bg-color);
 }
 
-.card {
-    width: 100%;
-    margin: 0;
-    text-align: center;
+/* 给首页背景改色 */
+body.homePage {
+    background: var(--homePageBg-color);
 }
 
-.homeBackgroundImage {
-    position: absolute;
-    z-index: -1;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-
-    animation: bgFade 25s infinite ease-in-out;
-}
-
-@keyframes bgFade {
-    0% {
-        background-image: url("images/homeCarouselPic1.png");
-        opacity: 0;
-    }
-
-    2% {
-        background-image: url("images/homeCarouselPic1.png");
-        opacity: 1;
-    }
-
-    17% {
-        background-image: url("images/homeCarouselPic1.png");
-        opacity: 1;
-    }
-
-    19% {
-        background-image: url("images/homeCarouselPic1.png");
-        opacity: 0;
-    }
-
-    20% {
-        background-image: url("images/homeCarouselPic2.webp");
-        opacity: 0;
-    }
-
-    22% {
-        background-image: url("images/homeCarouselPic2.webp");
-        opacity: 1;
-    }
-
-    37% {
-        background-image: url("images/homeCarouselPic2.webp");
-        opacity: 1;
-    }
-
-    39% {
-        background-image: url("images/homeCarouselPic2.webp");
-        opacity: 0;
-    }
-
-    40% {
-        background-image: url("images/homeCarouselPic3.png");
-        opacity: 0;
-    }
-
-    42% {
-        background-image: url("images/homeCarouselPic3.png");
-        opacity: 1;
-    }
-
-    57% {
-        background-image: url("images/homeCarouselPic3.png");
-        opacity: 1;
-    }
-
-    59% {
-        background-image: url("images/homeCarouselPic3.png");
-        opacity: 0;
-    }
-
-    60% {
-        background-image: url("images/homeCarouselPic4.png");
-        opacity: 0;
-    }
-
-    62% {
-        background-image: url("images/homeCarouselPic4.png");
-        opacity: 1;
-    }
-
-    77% {
-        background-image: url("images/homeCarouselPic4.png");
-        opacity: 1;
-    }
-
-    79% {
-        background-image: url("images/homeCarouselPic4.png");
-        opacity: 0;
-    }
-
-    80% {
-        background-image: url("images/homeCarouselPic5.png");
-        opacity: 0;
-    }
-
-    82% {
-        background-image: url("images/homeCarouselPic5.png");
-        opacity: 1;
-    }
-
-    98% {
-        background-image: url("images/homeCarouselPic5.png");
-        opacity: 1;
-    }
-
-    100% {
-        background-image: url("images/homeCarouselPic5.png");
-        opacity: 0;
-    }
-}
 
 .app {
     min-height: 100vh;
@@ -165,21 +50,73 @@ body {
     justify-content: top;
 }
 
-h1 {
-    margin-top: 0;
-    font-size: clamp(2rem, 3vw, 3rem);
+
+.card {
+    width: 100%;
+    margin: 0;
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    align-items: right;
+    gap: 1px;
 }
 
-p {
-    line-height: 1.75;
-    color: #334155;
+/* header垂直居中靠右 */
+.header {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    right: 0;
 }
 
-button {
-    padding: 0.25rem;
+/* 首页新增：黑色叠加层，透明度 0.05 */
+body.homePage .card::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.05);
+    pointer-events: none;
+}
+
+.card button {
+    color: var(--text-color);
+    cursor: pointer;
+    padding: 0rem;
     font-size: 0.75rem;
     font-weight: 500;
     background: none;
-    color: var(--button-color);
     border: none;
+    padding: 0rem 1rem;
 }
+
+/* 给首页按钮改色 */
+body.homePage .card button {
+    color: var(--button-color);
+}
+
+
+/* 背景层 */
+.bg-panel {
+    position: absolute;
+    z-index: -1;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    transition: opacity 1s ease;
+    /* 叠化速度 1秒 */
+    opacity: 0;
+}
+
+.bg1 {
+    opacity: 1;
+}
+
+/* 默认显示第一张 */
