@@ -1,0 +1,15 @@
+---
+const images = [
+  "/images/home_Carousel_Pic1.webp",
+  "/images/home_Carousel_Pic2.webp",
+  "/images/home_Carousel_Pic3.webp",
+  "/images/home_Carousel_Pic4.webp",
+  "/images/home_Carousel_Pic5.webp",
+];
+---
+
+<section class="gallery">
+  {images.map((src) => (
+    <img class="gallery-item" src={src} alt="" loading="lazy" />
+  ))}
+</section>

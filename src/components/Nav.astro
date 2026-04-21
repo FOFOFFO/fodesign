@@ -1,0 +1,15 @@
+---
+const { page } = Astro.props;
+---
+
+<header class="site-header">
+  <nav class="site-nav">
+    <a class={page === "home" ? "active" : ""} href="/">FUXUAN SONG © FODESIGN</a>
+    <a class={page === "projects" ? "active" : ""} href="/projects">PROJECT</a>
+    <a class={page === "information" ? "active" : ""} href="/information">INFORMATION</a>
+    <a class={page === "residency" ? "active" : ""} href="/residency">RESIDENCY</a>
+    <a href="https://www.instagram.com/fofosng/" target="_blank">INSTAGRAM</a>
+    <a href="https://www.linkedin.com/in/fuxuansong/" target="_blank">LINKEDIN</a>
+    <a href="mailto:fuxuan.song@outlook.com">EMAIL fuxuan.song@outlook.com</a>
+  </nav>
+</header>
