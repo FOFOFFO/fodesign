@@ -1,0 +1,37 @@
+---
+import "../styles/global.css";
+import Nav from "../components/Nav.astro";
+
+const { title = "FODESIGN" } = Astro.props;
+
+const pathname = Astro.url.pathname;
+const page = pathname === "/" ? "home" : pathname.replace("/", "");
+---
+
+<html lang="en">
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" charset="UTF-8" />
+    <title>{title}</title>
+  </head>
+
+  <body data-page={page}>
+    <Nav page={page} />
+    <slot />
+
+    <script type="module">
+      import { initNavScroll } from "../scripts/nav-scroll.js";
+
+      document.addEventListener("DOMContentLoaded", () => {
+        initNavScroll();
+      });
+    </script>
+
+    <script type="module">
+      import { initScrollReveal } from "../scripts/scroll-reveal.js";
+
+      document.addEventListener("DOMContentLoaded", () => {
+        initScrollReveal();
+      });
+    </script>
+  </body>
+</html>

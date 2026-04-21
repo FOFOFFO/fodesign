@@ -1,0 +1,291 @@
+/* =========================
+Global Base
+========================= */
+
+:root {
+    --bg-color: #ffffff;
+    --home-bg-color: #000000;
+
+    --text-color: #000000;
+    --text-invert: #ffffff;
+
+    --theme-color: #808080;
+    --accent-color: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    font-family: "SF Mono", Monaco, Menlo, Consolas, "Roboto Mono", monospace;
+    color: var(--text-color);
+    background: var(--bg-color);
+}
+
+/* 首页背景反转 */
+body[data-page="home"] {
+    background: var(--home-bg-color);
+    color: var(--text-invert);
+    overflow: hidden;
+}
+
+
+[hidden] {
+    display: none;
+}
+
+
+/* =========================
+   NAVIGATION
+========================= */
+
+.site-header {
+    position: fixed;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 100;
+    transition: all 0.8s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.site-header.fixed {
+    top: 20px;
+    transform: none;
+}
+
+.site-nav {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0;
+}
+
+.site-nav a {
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.2;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+    color: var(--text-color);
+}
+
+/* mobile */
+@media (max-width: 768px) {
+    .site-nav a {
+        font-size: 14px;
+    }
+
+    body:not([data-page="home"]) .site-header {
+        top: 20px;
+        right: 20px;
+        transform: none;
+    }
+
+    body:not([data-page="home"]) .main{
+        padding-top: 20vh;
+    }
+
+    /* 白色遮罩（从30vh开始压下来） */
+    body:not([data-page="home"]) .main::after {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 158px;
+        background: #fff;
+        pointer-events: none;
+        z-index: 10;
+    }
+}
+
+
+
+/* 首页（黑底）反色导航 */
+body[data-page="home"] .site-nav a {
+    color: var(--text-invert);
+}
+
+/* =========================
+   HOME BACKGROUND CAROUSEL
+========================= */
+
+.carousel {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.bg-panel {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    opacity: 0;
+    transition: opacity 1s ease;
+}
+
+/* =========================
+   PROJECT GALLERY
+========================= */
+
+.gallery {
+    display: flex;
+    flex-direction: column;
+}
+
+.gallery img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+}
+
+/* =========================
+   SCROLL ANIMATION BLOCKS
+========================= */
+
+.block {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s ease;
+    margin-bottom: 0px;
+}
+
+.block.in-view {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+
+
+/* =========================
+    INFORMATION PAGE
+========================= */
+
+.main-info {
+    max-width: 600px;
+    padding: 120px 20px;
+    margin-left: auto;
+    margin-right: auto;
+    opacity: 0;
+    animation: fadeIn 0.6s ease forwards;
+    animation-delay: 0.5s;
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+    }
+}
+
+.info-block {
+    margin-bottom: 60px;
+}
+
+.info-block h1,
+.info-block h2,
+.info-block p,
+.info-block li {
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+/* mobile */
+@media (max-width: 768px) {
+    .main-info {
+        width: auto;
+        position: relative;
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .info-block h1,
+    .info-block h2,
+    .info-block p,
+    .info-block li {
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 1.2;
+    }
+}
+
+.info-block ul {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+
+
+/* =========================
+    RESIDENCY PAGE
+========================= */
+
+.main-residency {
+    max-width: 600px;
+    padding: 120px 20px;
+    margin-left: auto;
+    margin-right: auto;
+    opacity: 0;
+    animation: fadeIn 0.6s ease forwards;
+    animation-delay: 0.5s;
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+    }
+}
+
+.residency-block {
+    margin-bottom: 60px;
+}
+
+.residency-block h1,
+.residency-block h2,
+.residency-block p,
+.residency-block li {
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+/* mobile */
+@media (max-width: 768px) {
+    .main-residency {
+        width: auto;
+        position: relative;
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .residency-block h1,
+    .residency-block h2,
+    .residency-block p,
+    .residency-block li {
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 1.2;
+    }
+}
+
+.residency-block ul {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
